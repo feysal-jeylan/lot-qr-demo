@@ -1,0 +1,511 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== DEMO PAGE STYLES (index.html) ===== */
+.demo-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.demo-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.demo-header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.demo-subtitle {
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.demo-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+
+.qr-simulator {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecef;
+}
+
+.qr-simulator h2 {
+    color: #2d3748;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.simulator-text {
+    color: #718096;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.lot-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lot-btn {
+    background: white;
+    border: 2px solid #667eea;
+    color: #667eea;
+    padding: 15px 5px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s;
+    font-size: 14px;
+    display: block;
+}
+
+.lot-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.demo-note {
+    background: #e8f4fd;
+    border-left: 4px solid #4299e1;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.demo-note p {
+    color: #2c5282;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.demo-note code {
+    background: #cbd5e0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #2b6cb0 !important;
+    margin-top: 8px;
+}
+
+.features {
+    margin: 25px 0;
+}
+
+.features h3 {
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.feature-list {
+    list-style: none;
+}
+
+.feature-list li {
+    margin: 12px 0;
+    color: #4a5568;
+    padding-left: 28px;
+    position: relative;
+}
+
+.feature-list li:before {
+    content: "✓";
+    color: #48bb78;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.preview-section {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #edf2f7;
+}
+
+.preview-btn {
+    display: inline-block;
+    background: #48bb78;
+    color: white;
+    text-decoration: none;
+    padding: 16px 35px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(72, 187, 120, 0.3);
+}
+
+.preview-btn:hover {
+    background: #38a169;
+    transform: scale(1.05);
+}
+
+.preview-note {
+    margin-top: 15px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.demo-footer {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+/* ===== LOT PAGE STYLES (lot.html) ===== */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+/* Loading Spinner */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: #718096;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+    border: 4px solid #e2e8f0;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Error State */
+.error-message {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px;
+    font-weight: 600;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Content Styles */
+#content {
+    padding: 20px;
+}
+
+/* Header */
+.lot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.logo-placeholder {
+    width: 60px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.lot-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge:contains("Available") {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.status-badge:contains("Reserved") {
+    background: #feebc8;
+    color: #7b341e;
+}
+
+/* For JavaScript to update status colors */
+.status-available {
+    background: #c6f6d5 !important;
+    color: #22543d !important;
+}
+
+.status-reserved {
+    background: #feebc8 !important;
+    color: #7b341e !important;
+}
+
+/* Info Card */
+.info-card {
+    background: #f7fafc;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.area-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #4a5568;
+    text-align: right;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+/* Images */
+.main-image {
+    margin-bottom: 15px;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.main-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.image-label.small {
+    font-size: 11px;
+    padding: 4px 12px;
+}
+
+.image-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.image-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.image-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+}
+
+.full-width {
+    grid-column: span 2;
+    margin-bottom: 15px;
+}
+
+.full-width img {
+    height: 180px;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-map {
+    background: #4299e1;
+    color: white;
+    box-shadow: 0 4px 10px rgba(66, 153, 225, 0.3);
+}
+
+.btn-pdf {
+    background: #ed8936;
+    color: white;
+    box-shadow: 0 4px 10px rgba(237, 137, 54, 0.3);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+/* Video Section */
+.video-section {
+    margin: 25px 0 15px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.video-section h3 {
+    margin-bottom: 15px;
+    color: #2d3748;
+    font-size: 18px;
+}
+
+.video-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.video-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    color: white;
+    font-size: 14px;
+}
+
+.video-btn:nth-child(1) { background: #2c5282; }
+.video-btn:nth-child(2) { background: #276749; }
+.video-btn:nth-child(3) { background: #b45309; }
+
+.video-btn:hover {
+    opacity: 0.9;
+}
+
+/* Demo Note Bottom */
+.demo-note-bottom {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #718096;
+    text-align: center;
+    border: 1px dashed #cbd5e0;
+}
+
+.demo-note-bottom a {
+    color: #4299e1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.demo-note-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE TOUCHES ===== */
+@media (max-width: 380px) {
+    .lot-title {
+        font-size: 24px;
+    }
+    
+    .price {
+        font-size: 24px;
+    }
+    
+    .video-btn {
+        font-size: 12px;
+        padding: 12px 5px;
+    }
+    
+    .lot-btn {
+        font-size: 12px;
+        padding: 12px 3px;
+    }
+}

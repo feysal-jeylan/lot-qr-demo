@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Lot Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading lot information...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div id="error" class="error-message hidden"></div>
+        
+        <!-- Content (hidden until loaded) -->
+        <div id="content" class="hidden">
+            <!-- Header with lot number and status -->
+            <header class="lot-header">
+                <div class="logo-placeholder">
+                    <span>LOGO</span>
+                </div>
+                <h1 class="lot-title" id="lot-number">LOT-001</h1>
+                <span class="status-badge" id="status">Available</span>
+            </header>
+            
+            <!-- Price and Area Card -->
+            <div class="info-card">
+                <div class="price-box">
+                    <div class="price" id="price">$45,000</div>
+                    <div class="info-label">Price</div>
+                </div>
+                <div class="area-box">
+                    <div class="area-value" id="area-sqft">7,500 sq ft</div>
+                    <div class="area-value" id="area-sqm">697 sq m</div>
+                    <div class="info-label">Total Area</div>
+                </div>
+            </div>
+            
+            <!-- Main Image (Plan) -->
+            <div class="main-image">
+                <img id="plan-image" src="" alt="Lot Plan">
+                <span class="image-label">Plan</span>
+            </div>
+            
+            <!-- Location and Zoom Images Grid -->
+            <div class="image-grid-2">
+                <div class="image-card">
+                    <img id="location-image" src="" alt="Location">
+                    <span class="image-label small">Location</span>
+                </div>
+                <div class="image-card">
+                    <img id="zoom-image" src="" alt="Zoom">
+                    <span class="image-label small">Zoom</span>
+                </div>
+            </div>
+            
+            <!-- You Are Here Button -->
+            <button class="btn btn-map" id="map-button">
+                <span class="btn-icon">📍</span>
+                You Are Here (View on Map)
+            </button>
+            
+            <!-- Profile A Image -->
+            <div class="image-card full-width">
+                <img id="profile-image" src="" alt="Profile A">
+                <span class="image-label">Profile A</span>
+            </div>
+            
+            <!-- Download PDF Button -->
+            <button class="btn btn-pdf" id="pdf-button">
+                <span class="btn-icon">📄</span>
+                Download Lot PDF
+            </button>
+            
+            <!-- Video Section -->
+            <div class="video-section">
+                <h3>🎥 Homesite Videos</h3>
+                <div class="video-buttons">
+                    <button class="video-btn" id="video-northshore">NorthShore</button>
+                    <button class="video-btn" id="video-ridgeline">Ridgeline</button>
+                    <button class="video-btn" id="video-southshore">SouthShore</button>
+                </div>
+            </div>
+            
+            <!-- Demo Note (remove in production) -->
+            <div class="demo-note-bottom">
+                <p>⚡ Demo Version - <a href="index.html">Back to Demo</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
